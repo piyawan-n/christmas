@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little Gift For You</title>
+<title>A little gift for you ♡</title>
 
 <style>
 body {
@@ -19,97 +18,112 @@ body {
 }
 
 #screen {
-    width: 95%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
     text-align: center;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: clamp(10px, 3.2vw, 16px);
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: clamp(8px, 3.2vw, 14px);
     line-height: 1.8;
 }
 
-button {
-    background: transparent;
-    border: 1px solid #a8e6a3;
-    color: #a8e6a3;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 20px;
-}
+/* NEW: Container */
 
 #container {
     width: 100%;
     text-align: center;
 }
 
-#screen {
-    margin: auto;
+/* NEW: Replay button */
+
+#replay {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 22px;
+    background: transparent;
+    color: #a8e6a3;
+    border: 1px solid #a8e6a3;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
 }
+
+#replay:hover {
+    background: #a8e6a3;
+    color: #101510;
+    box-shadow: 0 0 15px #a8e6a355;
+}
+
+#replay[hidden] {
+    display: none;
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- NEW: Container and replay button -->
+
 <div id="container">
     <div id="screen"></div>
-    <button id="replay" hidden onclick="start()">
-        Run again ♡
+
+    <button id="replay" onclick="start()" hidden>
+        ↻ Run again ♡
     </button>
 </div>
 
 <script>
-
 const screen = document.getElementById("screen");
+
+// NEW: Replay button
 const replay = document.getElementById("replay");
 
-const sleep = ms => new Promise(
-    resolve => setTimeout(resolve, ms)
-);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function typing(text) {
     screen.textContent = "";
-
     for (const char of text) {
         screen.textContent += char;
-        await sleep(55);
+        await sleep(65);
     }
 }
 
 async function start() {
 
+    // NEW: Hide button while playing
     replay.hidden = true;
 
-    // Scene 1: Loading
+    // Scene 1: Finding my favorite person
 
     await typing(
-        "> christmas_for_you.py\n\n" +
-        "[OK] Loading happiness...\n" +
-        "[OK] Loading love...\n" +
-        "[OK] Finding my favorite person...\n\n" +
+        "> christmas_for_you\n\n" +
+        "Loading happiness...\n" +
+        "Loading warm wishes...\n" +
+        "Finding my favorite notification...\n\n" +
         "Result: YOU ♡"
     );
 
-    await sleep(2000);
+    await sleep(3000);
 
     // Scene 2: Christmas Tree
 
-    const lights = ["🔴", "🟡", "🔵", "✨", "❤️"];
+    const lights = ["🔴","🟡","🔵","✨","❤️"];
 
-    for (let frame = 0; frame < 35; frame++) {
+    for (let frame = 0; frame < 30; frame++) {
 
         let tree = "🌟\n";
 
-        for (let i = 0; i < 8; i++) {
-
-            for (let j = 0; j < 2 * i + 1; j++) {
-
+        for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 2*i+1; j++) {
                 tree += Math.random() < 0.22
-                    ? lights[Math.floor(
-                        Math.random() * lights.length
-                      )]
+                    ? lights[Math.floor(Math.random()*lights.length)]
                     : "🌲";
             }
-
             tree += "\n";
         }
 
@@ -117,35 +131,208 @@ async function start() {
         tree += "MERRY CHRISTMAS ♡";
 
         screen.textContent = tree;
-
         await sleep(350);
     }
 
-    // Scene 3: Programmer Love
+    // Scene 3: A little confession
 
     await typing(
         "while True:\n" +
-        "    love(you)\n\n" +
-        "# No expiration date ♡"
+        "    if you.text_me():\n" +
+        "        smile()\n\n" +
+        "# My favorite notification ♡"
     );
 
     await sleep(3000);
 
-    // Scene 4: Christmas Wish
+    // Scene 4: A little wish
 
     await typing(
         "To my favorite person ♡\n\n" +
-        "ขอให้โลกใจดีกับเธอ\n" +
-        "เหมือนที่เธอทำให้โลกของเราน่ารักขึ้น\n\n" +
-        "Merry Christmas, my love.\n\n" +
+        "ขอให้คริสมาสนี้มีแต่เรื่องดีๆ\n" +
+        "ขอให้แซนต้าส่งคนดีๆมาให้\n" +
+        "ขอให้มีเรื่องให้ยิ้มได้ทุกวัน\n\n" +
+        "ดีใจนะที่ปีนี้ได้รู้จักกัน\n\n" +
+        "Merry Christmas, you.\n" +
         "25.12.2026 ♡"
     );
 
+    // NEW: Show replay button after finishing
+    await sleep(1000);
     replay.hidden = false;
 }
 
 start();
+</script>
+</body>
+</html>
 
+%%writefile index.html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little gift for you ♡</title>
+
+<style>
+body {
+    background: #101510;
+    color: #a8e6a3;
+    font-family: monospace;
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#screen {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
+    text-align: center;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: clamp(8px, 3.2vw, 14px);
+    line-height: 1.8;
+}
+
+/* NEW: Container */
+
+#container {
+    width: 100%;
+    text-align: center;
+}
+
+/* NEW: Replay button */
+
+#replay {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 22px;
+    background: transparent;
+    color: #a8e6a3;
+    border: 1px solid #a8e6a3;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#replay:hover {
+    background: #a8e6a3;
+    color: #101510;
+    box-shadow: 0 0 15px #a8e6a355;
+}
+
+#replay[hidden] {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NEW: Container and replay button -->
+
+<div id="container">
+    <div id="screen"></div>
+
+    <button id="replay" onclick="start()" hidden>
+        ↻ Run again ♡
+    </button>
+</div>
+
+<script>
+const screen = document.getElementById("screen");
+
+// NEW: Replay button
+const replay = document.getElementById("replay");
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function typing(text) {
+    screen.textContent = "";
+    for (const char of text) {
+        screen.textContent += char;
+        await sleep(65);
+    }
+}
+
+async function start() {
+
+    // NEW: Hide button while playing
+    replay.hidden = true;
+
+    // Scene 1: Finding my favorite person
+
+    await typing(
+        "> christmas_for_you\n\n" +
+        "Loading happiness...\n" +
+        "Loading warm wishes...\n" +
+        "Finding my favorite notification...\n\n" +
+        "Result: YOU ♡"
+    );
+
+    await sleep(3000);
+
+    // Scene 2: Christmas Tree
+
+    const lights = ["🔴","🟡","🔵","✨","❤️"];
+
+    for (let frame = 0; frame < 30; frame++) {
+
+        let tree = "🌟\n";
+
+        for (let i = 0; i < 9; i++) {
+            for (let j = 0; j < 2*i+1; j++) {
+                tree += Math.random() < 0.22
+                    ? lights[Math.floor(Math.random()*lights.length)]
+                    : "🌲";
+            }
+            tree += "\n";
+        }
+
+        tree += "🟫\n🟫\n\n";
+        tree += "MERRY CHRISTMAS ♡";
+
+        screen.textContent = tree;
+        await sleep(350);
+    }
+
+    // Scene 3: A little confession
+
+    await typing(
+        "while True:\n" +
+        "    if you.text_me():\n" +
+        "        smile()\n\n" +
+        "# My favorite notification ♡"
+    );
+
+    await sleep(3000);
+
+    // Scene 4: A little wish
+
+    await typing(
+        "To my favorite person ♡\n\n" +
+        "ขอให้คริสมาสนี้มีแต่เรื่องดีๆ\n" +
+        "ขอให้แซนต้าส่งคนดีๆมาให้\n" +
+        "ขอให้มีเรื่องให้ยิ้มได้ทุกวัน\n\n" +
+        "ดีใจนะที่ปีนี้ได้รู้จักกัน\n\n" +
+        "Merry Christmas, you.\n" +
+        "25.12.2026 ♡"
+    );
+
+    // NEW: Show replay button after finishing
+    await sleep(1000);
+    replay.hidden = false;
+}
+
+start();
 </script>
 </body>
 </html>
